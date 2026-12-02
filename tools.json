@@ -1,0 +1,43 @@
+[
+  {
+    "name": "fda_food_substance_search",
+    "description": "Search the US FDA Substances Added to Food inventory (formerly EAFUS) by substance name, CAS number or technical effect (for example \"aspartame\", \"22839-47-0\", \"sweetener\"). Returns matching substances with CAS number, what each is used for, the 21 CFR sections that cite it, and the substance_id to pass to fda_food_substance_get. Returns found false when nothing matches. The inventory is a partial list of food ingredients, and inclusion is not an FDA approval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Substance name, partial name, CAS number or technical effect, e.g. \"aspartame\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum substances to return, 1 to 50 (default 20)."
+        },
+        "offset": {
+          "type": "number",
+          "description": "Number of matches to skip, for paging (default 0)."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "fda_food_substance_get",
+    "description": "Get one substance from the US FDA Substances Added to Food inventory (formerly EAFUS): its CAS number, other names, the technical effects it is used for, and the food additive and GRAS regulations (21 CFR Parts 170-186) that cite it, each with a link to the regulation text. Takes the substance_id from fda_food_substance_search, or a substance name that resolves to exactly one inventory record. Returns found false when there is no such substance.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "substance_id": {
+          "type": "string",
+          "description": "Inventory id from fda_food_substance_search, e.g. \"ASPARTAME\"."
+        },
+        "name": {
+          "type": "string",
+          "description": "Alternative to substance_id: a substance name, e.g. \"aspartame\". Used only if substance_id is omitted."
+        }
+      }
+    }
+  }
+]

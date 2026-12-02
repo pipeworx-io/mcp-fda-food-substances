@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pipeworx-io/fda-food-substances",
+  "title": "Fda Food Substances",
+  "description": "fda-food-substances: US FDA 'Substances Added to Food' inventory (formerly EAFUS). Two tools…",
+  "version": "0.1.0",
+  "websiteUrl": "https://pipeworx.io/packs/fda-food-substances",
+  "repository": {
+    "url": "https://github.com/pipeworx-io/mcp-fda-food-substances",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gateway.pipeworx.io/fda-food-substances/mcp"
+    }
+  ]
+}

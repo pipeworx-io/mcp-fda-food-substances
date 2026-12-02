@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-fda-food-substances",
+  "version": "0.1.0",
+  "description": "fda-food-substances: US FDA 'Substances Added to Food' inventory (formerly EAFUS). Two tools: search the inventory by name, CAS number or technical effect, and read one substance with its uses, other names and the 21 CFR sections that cite it. Keyless, live calls only; nothing is stored here.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-fda-food-substances": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "fda-food-substances"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-fda-food-substances.git"
+  },
+  "mcpName": "io.github.pipeworx-io/fda-food-substances",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "fda-food-substances",
+    "gatewaySlug": "fda-food-substances",
+    "sourceHash": "v1-911d5048eff132b0066dafbde8cf749805784a553dc157dbd2ccf2b158e8c72a",
+    "sourceCommit": "fc08adf49a1235bc088cb8c413f49c23164f5b4e"
+  }
+}
